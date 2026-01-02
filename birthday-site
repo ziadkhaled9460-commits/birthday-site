@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>عيد ميلاد بطاطا 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    color:#fff;
+    text-align:center;
+}
+
+.container{
+    padding:60px 20px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:1.3em;
+    border:none;
+    border-radius:30px;
+    background:#fff;
+    color:#ff6f91;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.hidden{
+    display:none;
+}
+
+.heart{
+    font-size:60px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.2)}
+    100%{transform:scale(1)}
+}
+
+.countdown{
+    margin-top:25px;
+    font-size:1.4em;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div class="container" id="start">
+    <button onclick="showMessage()">جاهزة؟ 💕</button>
+</div>
+
+<!-- الرسالة -->
+<div class="container hidden" id="message">
+    <div class="heart">❤️</div>
+    <h1>عيد ميلاد سعيد يا بطاطا 🎂</h1>
+    <p>
+        كل سنة وإنتِ طيبة وبخير 💖<br>
+        يوم 6 / 1 مش يوم عادي<br>
+        ده اليوم اللي اتولدت فيه بطاطا 🎉
+        و طبيعي يوم مش عادي ده يوم ميلاد الفنانه
+        مش اي حد يعني و قابليني لو حد عمل مسج زيي
+        و ان شاء الله تعدي فتره امتحاناتك ع خير 
+        و تفضلي عايشه و اشلك براحتي
+        وشدي حيلك و اعرفي اني بشجعك ديما 
+        و كل سنه و انتي طيبه و تفضلي 
+        my little batata chan✨️🤍
+    </p>
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<birthday.mp3>
+<audio id="music">
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showMessage(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("message").classList.remove("hidden");
+    document.getElementById("music").play();
+    startCountdown();
+}
+
+function startCountdown(){
+    const birthday = new Date("2010-01-06T00:00:00").getTime();
+
+    const timer = setInterval(()=>{
+        const now = new Date().getTime();
+        const distance = birthday - now;
+
+        if(distance < 0){
+            document.getElementById("countdown").innerHTML =
+            "🎉 عيد ميلاد سعيد يا بطاطا 🎉";
+            clearInterval(timer);
+            return;
+        }
+
+        const days = Math.floor(distance / (1000*60*60*24));
+        const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+        const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+        const seconds = Math.floor((distance%(1000*60))/1000);
+
+        document.getElementById("countdown").innerHTML =
+        `فاض ${days} يوم ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية 🎈`;
+    },1000);
+}
+</script>
+
+</body>
+</html>
